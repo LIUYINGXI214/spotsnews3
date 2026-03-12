@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高铁"公交化"之后：广深港正在消融的边界</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy-deep: #020c1b;
+    --navy-mid: #0a1c38;
+    --navy-light: #112244;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: #8a6f30;
+    --gold-glow: rgba(201,168,76,0.15);
+    --text-bright: #f5e4a8;
+    --text-body: #d4cfc6;
+    --text-dim: #8a8680;
+    --accent-blue: #3a7bd5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy-deep);
+    color: var(--text-body);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO PARALLAX ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .parallax-bg {
+    position: absolute;
+    inset: -20% 0;
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(2,12,27,0.2) 0%,
+      rgba(2,12,27,0.4) 40%,
+      rgba(2,12,27,0.85) 75%,
+      rgba(2,12,27,1) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8vw 64px;
+    max-width: 900px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(13px, 1.8vw, 17px);
+    color: var(--text-body);
+    max-width: 620px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+    border-left: 3px solid var(--gold);
+    padding-left: 18px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== ARTICLE WRAP ===== */
+  .article-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== LEAD ===== */
+  .lead-block {
+    padding: 64px 0 48px;
+  }
+
+  .lead-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 2;
+    color: var(--text-bright);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  .lead-em {
+    display: block;
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(14px, 1.8vw, 17px);
+    color: var(--gold);
+    border-left: 3px solid var(--gold);
+    padding-left: 18px;
+    margin-top: 28px;
+    line-height: 1.8;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 60px 0 32px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--gold-dim);
+    line-height: 1;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  .section-titles h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--text-bright);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .section-en {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  /* ===== BODY TEXT ===== */
+  .body-text {
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: var(--text-body);
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+
+  /* ===== QUOTE BLOCK ===== */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 20px 28px;
+    margin: 36px 0;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .quote-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(14px, 1.8vw, 17px);
+    color: var(--text-bright);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  .quote-src {
+    font-size: 12px;
+    color: var(--gold-dim);
+    letter-spacing: 1px;
+  }
+
+  /* ===== CHART CONTAINER ===== */
+  .chart-container {
+    background: rgba(10,28,56,0.6);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 28px 28px 24px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 40px; height: 3px;
+    background: var(--gold);
+  }
+
+  .chart-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(14px, 1.8vw, 17px);
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 6px;
+  }
+
+  .chart-subtitle {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  .chart-wrapper {
+    position: relative;
+  }
+
+  /* ===== PARALLAX 2 ===== */
+  .parallax2-section {
+    position: relative;
+    height: 60vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 80px 0 0;
+  }
+
+  .parallax2-bg {
+    position: absolute;
+    inset: -20% 0;
+    background-size: cover;
+    background-position: center top;
+    will-change: transform;
+    z-index: 0;
+  }
+
+  .parallax2-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(2,12,27,0.7) 0%,
+      rgba(2,12,27,0.4) 50%,
+      rgba(2,12,27,0.7) 100%
+    );
+    z-index: 1;
+  }
+
+  .parallax2-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  .parallax2-content .p2-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .parallax2-content h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(20px, 4vw, 40px);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  }
+
+  /* ===== GOLD DIVIDER ===== */
+  .gold-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 56px 0;
+  }
+
+  /* ===== BORDER DISSOLVE CARDS ===== */
+  .border-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin: 36px 0;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .border-card {
+    background: var(--navy-mid);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .border-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .border-card:hover { background: rgba(10,28,56,0.9); }
+  .border-card:hover::after { transform: scaleX(1); }
+
+  .bc-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .border-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--text-bright);
+    margin-bottom: 10px;
+  }
+
+  .border-card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  /* ===== BUBBLE CHART ===== */
+  .bubble-area {
+    position: relative;
+    height: 340px;
+    background: rgba(5,14,31,0.5);
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .bubble:hover {
+    transform: translate(-50%, -50%) scale(1.08) !important;
+    box-shadow: 0 0 30px rgba(201,168,76,0.3);
+    z-index: 10;
+  }
+
+  .bubble-name {
+    font-size: 13px;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    pointer-events: none;
+    line-height: 1.3;
+  }
+
+  .bubble-desc {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    margin-top: 4px;
+    pointer-events: none;
+  }
+
+  .bubble-tip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5,14,31,0.97);
+    border: 1px solid var(--gold);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text-body);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 20;
+  }
+
+  .bubble:hover .bubble-tip { opacity: 1; }
+
+  /* ===== TRAIN CANVAS ===== */
+  #trainCanvas {
+    width: 100%;
+    height: 300px;
+    display: block;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing-section {
+    max-width: 700px;
+    margin: 80px auto 0;
+    padding: 0 24px 100px;
+    text-align: center;
+  }
+
+  .closing-line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 48px;
+  }
+
+  .big-quote {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--text-bright);
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .big-quote em {
+    font-style: normal;
+    color: var(--gold-light);
+    border-bottom: 2px solid var(--gold-dim);
+  }
+
+  .closing-meta {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-top: 32px;
+  }
+
+  .dot-div {
+    text-align: center;
+    color: var(--gold-dim);
+    font-size: 20px;
+    letter-spacing: 8px;
+    margin: 48px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .section-header { flex-direction: column; gap: 8px; }
+    .section-num { font-size: 48px; }
+    .hero-stats { gap: 24px; }
+    .chart-container { padding: 18px 14px; }
+    .bubble-area { height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="hero">
+  <div class="parallax-bg" id="parallaxHero"
+    style="background-image: url('https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=1800&q=80');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-label">深度报道 · 2026年3月</div>
+    <h1 class="hero-title">
+      高铁"公交化"之后：<br>
+      <em>广深港正在消融的边界</em>
+    </h1>
+    <p class="hero-subtitle">
+      2026年开年仅前两个月，广深港高铁累计发送跨境旅客558.06万人次，双向流动高度均衡。
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">558.06<span style="font-size:0.4em;color:var(--gold-dim);">万</span></div>
+        <div class="hero-stat-label">前两月累计客流</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">382<span style="font-size:0.4em;color:var(--gold-dim);">列/日</span></div>
+        <div class="hero-stat-label">春运日均开行</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">2<span style="font-size:0.4em;color:var(--gold-dim);">分钟</span></div>
+        <div class="hero-stat-label">高峰班次间隔</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ARTICLE ============================= -->
+<div class="article-wrap">
+
+  <!-- LEAD -->
+  <div class="lead-block reveal">
+    <p class="lead-text">
+      2026年开年仅前两个月，广深港高铁累计发送跨境旅客558.06万人次，其中内地往香港288.82万，香港往内地269.24万，双向流动高度均衡。春运期间日均开行382列，高峰时段平均2分钟一班，真正实现"公交化"运营。
+    </p>
+    <span class="lead-em">
+      这组破纪录的数字背后，隐藏着一个更深层的趋势：跨境不再是"旅游"或"探亲"的特有场景，而是已成为数十万人的日常。
+    </span>
+  </div>
+
+  <!-- ===== CHART 1: 双向客流饼图 + CHART 9: 年度柱状 ===== -->
+  <div class="chart-container reveal">
+    <div class="chart-title">2026年前两月双向客流对比</div>
+    <div class="chart-subtitle">2026年1月1日—2月28日 · 来源：深圳铁路 / 央广网 / 人民网</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+      <div class="chart-wrapper" style="height:260px;">
+        <canvas id="chart1"></canvas>
+      </div>
+      <div>
+        <div style="margin-bottom:16px;">
+          <div style="font-size:11px;color:var(--text-dim);letter-spacing:2px;margin-bottom:4px;">累计总客流</div>
+          <div style="font-family:'Playfair Display',serif;font-size:38px;color:var(--gold-light);">558.06 <span style="font-size:16px;color:var(--gold-dim);">万人次</span></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;color:var(--text-dim);">内地 → 香港</div>
+          <div style="font-size:22px;font-family:'Playfair Display',serif;color:var(--gold-light);">288.82 <span style="font-size:13px;color:var(--gold-dim);">万</span></div>
+          <div style="background:rgba(201,168,76,0.15);height:5px;margin-top:4px;"><div style="width:51.8%;height:100%;background:var(--gold);"></div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-dim);">香港 → 内地</div>
+          <div style="font-size:22px;font-family:'Playfair Display',serif;color:#3a7bd5;">269.24 <span style="font-size:13px;color:var(--text-dim);">万</span></div>
+          <div style="background:rgba(58,123,213,0.15);height:5px;margin-top:4px;"><div style="width:48.2%;height:100%;background:#3a7bd5;"></div></div>
+        </div>
+        <div style="margin-top:16px;font-size:11px;color:var(--gold);letter-spacing:1px;">双向均衡 · 差值仅19.58万</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container reveal">
+    <div class="chart-title">广深港高铁年度跨境客流量（2023—2026）</div>
+    <div class="chart-subtitle">历年客流对比 · 2026年数据仅为1-2月 · 来源：港铁 / 人民网</div>
+    <div class="chart-wrapper" style="height:260px;">
+      <canvas id="chart9"></canvas>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- ===== SECTION 1 ===== -->
+  <div class="section-header reveal">
+    <div class="section-num">一</div>
+    <div class="section-titles">
+      <h2>每天8.5万人：刚需撑起的底色</h2>
+      <div class="section-en">85,000 DAILY COMMUTERS · THE BEDROCK OF DEMAND</div>
+    </div>
+  </div>
+
+  <p class="body-text reveal">
+    对比1月数据会发现一个关键事实：春运前（1月1日—12日）日均客流为8.48万人次，而整个1月日均客流为8.51万人次，两者几乎持平。春运期间客流虽小幅攀升，但并未脱离日常基数。
+  </p>
+  <p class="body-text reveal">
+    这意味着：每天都有超过8万人必须跨境——为了工作、为了上学。换句话说，不是春运制造了跨境需求，而是日常刚需本来就足够大。
+  </p>
+
+  <!-- CHART 3: 1月客流平稳性 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">日均8.5万：刚需撑起的稳定底色</div>
+    <div class="chart-subtitle">1月客流平稳性对比 · 来源：广东省人民政府 / 深圳铁路</div>
+    <div class="chart-wrapper" style="height:240px;">
+      <canvas id="chart3"></canvas>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--text-dim);">
+      春运前日均8.48万 vs 全月日均8.51万，几乎持平——刚需每天都存在
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- ===== SECTION 2 ===== -->
+  <div class="section-header reveal">
+    <div class="section-num">二</div>
+    <div class="section-titles">
+      <h2>30万双城通勤族：工作驱动融合</h2>
+      <div class="section-en">300,000 DUAL-CITY COMMUTERS · WORK-DRIVEN INTEGRATION</div>
+    </div>
+  </div>
+
+  <p class="body-text reveal">
+    在总客流中，深圳往返香港方向占比高达63%。按此比例推算，每天跨境人群中约有5.4万人次属于深港短途高频流动。
+  </p>
+  <p class="body-text reveal">
+    福田站内的"港商服务站"提供了最直接的证据：2024年启动以来，该站已接待超过1.4万个香港企业或创业者，提供注册、银行、税务等5600余次服务。
+  </p>
+
+  <div class="quote-block reveal">
+    <p>"我每天都在深圳和香港之间通勤，高铁不仅速度快，而且特别方便，真正实现了'一小时生活圈'。"</p>
+    <div class="quote-src">—— 在香港工作、在深圳居住的顾先生</div>
+  </div>
+
+  <p class="body-text reveal">
+    跨境学童亦是这一群体的缩影——约2.7万名学童每日往返深港上学。跨境学童孙华泽从深圳福田坐高铁到香港西九龙，约14分钟，加上"一地两检"快速通关，全程约30分钟到校。
+  </p>
+
+  <!-- CHART 4: 深港主导占比 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">深港占63%：双城通勤核心动脉</div>
+    <div class="chart-subtitle">客流方向占比（1月1—12日）· 来源：广东省人民政府</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+      <div class="chart-wrapper" style="height:220px;">
+        <canvas id="chart4"></canvas>
+      </div>
+      <div>
+        <div style="margin-bottom:18px;">
+          <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">深圳往返香港</div>
+          <div style="font-family:'Playfair Display',serif;font-size:44px;color:var(--gold-light);">63%</div>
+          <div style="background:rgba(201,168,76,0.15);height:5px;margin-top:6px;"><div style="width:63%;height:100%;background:var(--gold);"></div></div>
+        </div>
+        <div style="font-size:13px;color:var(--text-dim);line-height:2;">
+          深圳福田 → 香港西九龙：<span style="color:var(--gold-light);font-weight:700;">14分钟</span><br>
+          日均约 <span style="color:var(--gold-light);font-weight:700;">5.4万</span> 人次高频流动<br>
+          全程约 <span style="color:var(--gold-light);font-weight:700;">30分钟</span> 到校（含通关）
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART 6: 时空压缩 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">地理边界消融：比市内通勤更快</div>
+    <div class="chart-subtitle">广深港通行时间对比 · 来源：深圳铁路 / 深圳新闻网</div>
+    <div class="chart-wrapper" style="height:200px;">
+      <canvas id="chart6"></canvas>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+</div>
+
+<!-- ============================= PARALLAX 2 ============================= -->
+<section class="parallax2-section" id="parallax2Section">
+  <div class="parallax2-bg" id="parallaxMid"
+    style="background-image: url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1800&q=80');"></div>
+  <div class="parallax2-overlay"></div>
+  <div class="parallax2-content">
+    <div class="p2-num">三</div>
+    <h2>周末跨城消费：生活方式在融合</h2>
+  </div>
+</section>
+
+<!-- ============================= SECTION 3 ============================= -->
+<div class="article-wrap">
+
+  <div class="section-header reveal" style="margin-top:64px;">
+    <div class="section-num">三</div>
+    <div class="section-titles">
+      <h2>周末跨城消费：生活方式在融合</h2>
+      <div class="section-en">WEEKEND CROSS-CITY CONSUMPTION · LIFESTYLE FUSION</div>
+    </div>
+  </div>
+
+  <p class="body-text reveal">
+    工作之外，休闲消费正成为第二驱动。数据显示，2025年暑运期间，广深港高铁客流持续攀升，累计运送旅客503.9万人次，同比增长15.9%，日均达9.7万人次。
+  </p>
+  <p class="body-text reveal">
+    西九龙站的商业升级印证了这股消费力：通车以来，站内港式特色餐饮及零售店铺面积增加逾20%。而"高铁+演唱会"模式正在年轻人中流行——内地粉丝周五下班赴港观演，当晚即可返回广州。
+  </p>
+
+  <!-- CHART 5: 周末消费驱动 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">周末客流更高：休闲成第二引擎</div>
+    <div class="chart-subtitle">2025年暑运期间（7.1—8.21）客流特征 · 来源：深圳新闻网</div>
+    <div class="chart-wrapper" style="height:260px;">
+      <canvas id="chart5"></canvas>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--text-dim);">
+      单日超10万高峰日59天，全部集中在周末 / 节假日
+    </div>
+  </div>
+
+  <div class="quote-block reveal">
+    <p>"去年坐高铁去香港看了不少明星的演唱会。香港票价更低，看完当晚就能回广州。"</p>
+    <div class="quote-src">—— 爱追演唱会的郭伟健</div>
+  </div>
+
+  <p class="body-text reveal">
+    郭伟健观察发现，不管在香港还是在澳门，像他一样"跨城观演"的内地粉丝还有很多。2025年，港铁公司与旅游业界合作开行旅游专列超60班，覆盖张家界、潮汕等热门目的地。
+  </p>
+
+  <!-- CHART 8: 消费场景气泡图 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">消费场景分布：多元驱动力</div>
+    <div class="chart-subtitle">跨境出行消费场景示意 · 鼠标悬停查看详情</div>
+    <div class="bubble-area" id="bubbleArea"></div>
+  </div>
+
+  <div class="quote-block reveal">
+    <p>"趁春节没到，错峰去重庆看洪崖洞。"</p>
+    <div class="quote-src">—— 香港阿叔简福驹；高铁越来越快，享受"一个人的旅行"成了他每年一两次的"保留节目"</div>
+  </div>
+
+  <p class="body-text reveal">
+    从西九龙北上的，还有许多从容的"银发背包族"。高铁越来越快、通达站点越来越多，享受"一个人的旅行"成了他每年一两次的"保留节目"。
+  </p>
+
+  <div class="gold-divider"></div>
+
+  <!-- ===== 公交化运营 ===== -->
+  <div class="section-header reveal">
+    <div class="section-num" style="font-size:48px;">+</div>
+    <div class="section-titles">
+      <h2>公交化运营：2分钟一班，随到随走</h2>
+      <div class="section-en">METRO-STYLE OPERATIONS · 2-MINUTE FREQUENCY</div>
+    </div>
+  </div>
+
+  <!-- CHART 2: 班次密度 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">公交化运营：春运班次密度</div>
+    <div class="chart-subtitle">来源：深圳铁路 / 深圳新闻网 / 央广网</div>
+    <div class="chart-wrapper" style="height:240px;">
+      <canvas id="chart2"></canvas>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:28px;flex-wrap:wrap;">
+      <div style="font-size:13px;color:var(--text-dim);">高峰时段：<span style="color:var(--gold-light);font-weight:700;">平均2分钟一班</span></div>
+      <div style="font-size:13px;color:var(--text-dim);">日均开行：<span style="color:var(--gold-light);font-weight:700;">382列</span></div>
+      <div style="font-size:13px;color:var(--text-dim);">每小时：<span style="color:var(--gold-light);font-weight:700;">30列</span></div>
+    </div>
+  </div>
+
+  <!-- CHART 7: 火车动画折线图 -->
+  <div class="chart-container reveal">
+    <div class="chart-title">2023—2026年高峰日开行列数</div>
+    <div class="chart-subtitle">年度峰值对比 · 平滑曲线实时动画</div>
+    <canvas id="trainCanvas"></canvas>
+    <div style="margin-top:12px;font-size:12px;color:var(--text-dim);">
+      2026年高峰日达415列，较2023年（184列）增长 125.5%
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- ===== SECTION 4 ===== -->
+  <div class="section-header reveal">
+    <div class="section-num">四</div>
+    <div class="section-titles">
+      <h2>正在消融的边界</h2>
+      <div class="section-en">DISSOLVING BORDERS · THE BAY AREA TRANSFORMATION</div>
+    </div>
+  </div>
+
+  <div class="border-cards reveal">
+    <div class="border-card">
+      <div class="bc-label">地理边界</div>
+      <h3>距离已被重写</h3>
+      <p>深圳到香港14分钟，广州到香港47分钟——通勤时间比香港内部跨区更短。</p>
+    </div>
+    <div class="border-card">
+      <div class="bc-label">身份边界</div>
+      <h3>第一批"湾区人"</h3>
+      <p>30万每天跨境的人群，他们的生活半径早已跨越"两制"，成为真正的湾区人。</p>
+    </div>
+    <div class="border-card">
+      <div class="bc-label">制度边界</div>
+      <h3>高频流动倒逼创新</h3>
+      <p>从2018年"一地两检"，到2024年"灵活行"，再到"月票套餐""自由席"提案。</p>
+    </div>
+  </div>
+
+  <p class="body-text reveal">
+    广深港高铁用每天382列、高峰2分钟一班的密度，把三座城市织成一张网。每天8.5万人用高铁投票，把"两制"之下的两个城市，投成一座正在融合的超级都市。
+  </p>
+
+  <div class="dot-div">. . .</div>
+
+</div>
+
+<!-- ============================= CLOSING ============================= -->
+<div class="closing-section">
+  <div class="closing-line"></div>
+  <div class="big-quote reveal">
+    每天8.5万人用高铁投票，<br>
+    把"两制"之下的两个城市，<br>
+    投成一座正在融合的<em>超级都市</em>。
+  </div>
+  <div class="closing-line"></div>
+  <div class="closing-meta">
+    数据来源：深圳铁路 · 深圳新闻网 · 央广网 · 人民网 · 广东省人民政府 · 港铁公司
+  </div>
+</div>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+  <div style="color:var(--gold-dim);letter-spacing:3px;font-size:11px;margin-bottom:6px;">
+    广深港高铁 · 2026年深度报道
+  </div>
+  <div>数据截至2026年2月28日</div>
+</footer>
+
+<!-- ============================= SCRIPTS ============================= -->
+<script>
+/* ======================================================
+   PARALLAX
+====================================================== */
+(function() {
+  var hero = document.getElementById('parallaxHero');
+  var mid  = document.getElementById('parallaxMid');
+  var midSec = document.getElementById('parallax2Section');
+
+  function onScroll() {
+    var sy = window.scrollY;
+    if (hero) hero.style.transform = 'translateY(' + (sy * 0.38) + 'px)';
+    if (mid && midSec) {
+      var rect = midSec.getBoundingClientRect();
+      var offset = (window.innerHeight / 2 - rect.top) * 0.28;
+      mid.style.transform = 'translateY(' + offset + 'px)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ======================================================
+   SCROLL REVEAL
+====================================================== */
+(function() {
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(function(el) { io.observe(el); });
+})();
+
+/* ======================================================
+   CHART DEFAULTS
+====================================================== */
+Chart.defaults.color = '#8a8680';
+Chart.defaults.font.family = "'Noto Sans SC', sans-serif";
+
+var GOLD     = '#c9a84c';
+var GOLD_L   = '#e8c96a';
+var BLUE     = '#3a7bd5';
+var G_GRID   = 'rgba(201,168,76,0.1)';
+
+function ttBase() {
+  return {
+    backgroundColor: 'rgba(5,14,31,0.97)',
+    borderColor: GOLD,
+    borderWidth: 1,
+    titleColor: GOLD_L,
+    bodyColor: '#d4cfc6',
+    padding: 12,
+    cornerRadius: 0,
+    titleFont: { size: 13, weight: '700' },
+    bodyFont: { size: 12 }
+  };
+}
+
+/* ======================================================
+   CHART 1 — DOUGHNUT: 双向客流
+====================================================== */
+new Chart(document.getElementById('chart1').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['内地 → 香港 (51.8%)', '香港 → 内地 (48.2%)'],
+    datasets: [{
+      data: [288.82, 269.24],
+      backgroundColor: ['rgba(201,168,76,0.85)', 'rgba(58,123,213,0.7)'],
+      borderColor: [GOLD, BLUE],
+      borderWidth: 2,
+      hoverOffset: 12
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '62%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#d4cfc6', padding: 16, font: { size: 12 } } },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) {
+            return ' ' + c.label + ': ' + c.raw + ' 万人次';
+          }
+        }
+      })
+    }
+  }
+});
+
+/* ======================================================
+   CHART 9 — BAR: 年度客流
+====================================================== */
+new Chart(document.getElementById('chart9').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['2023年（全年）', '2024年（全年，推算）', '2025年（全年）', '2026年（1-2月）'],
+    datasets: [{
+      label: '跨境客流（万人次）',
+      data: [2126.9, 3038.5, 3579.4, 558.06],
+      backgroundColor: [
+        'rgba(201,168,76,0.35)',
+        'rgba(201,168,76,0.55)',
+        'rgba(201,168,76,0.82)',
+        'rgba(58,123,213,0.65)'
+      ],
+      borderColor: [GOLD, GOLD, GOLD, BLUE],
+      borderWidth: 1,
+      borderRadius: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) {
+            var notes = [
+              '内地→香港1085.6万 + 香港→内地1041.3万',
+              '基于2025年同比+17.8%反推',
+              '创历史新高；同比+17.8%',
+              '仅1-2月数据'
+            ];
+            return [' ' + c.raw + ' 万人次', ' ' + notes[c.dataIndex]];
+          }
+        }
+      })
+    },
+    scales: {
+      x: { grid: { color: G_GRID }, ticks: { color: '#8a8680' } },
+      y: { grid: { color: G_GRID }, ticks: { color: '#8a8680', callback: function(v){ return v + '万'; } } }
+    }
+  }
+});
+
+/* ======================================================
+   CHART 3 — BAR: 1月客流平稳性
+====================================================== */
+new Chart(document.getElementById('chart3').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['1月1—12日（春运前）日均', '1月全月日均'],
+    datasets: [{
+      label: '日均客流（万人次）',
+      data: [8.48, 8.51],
+      backgroundColor: ['rgba(58,123,213,0.6)', 'rgba(201,168,76,0.8)'],
+      borderColor: [BLUE, GOLD],
+      borderWidth: 2,
+      barPercentage: 0.45,
+      yAxisID: 'y'
+    }, {
+      label: '总客流（万人次）',
+      data: [101.71, 263.8],
+      backgroundColor: ['rgba(58,123,213,0.2)', 'rgba(201,168,76,0.2)'],
+      borderColor: ['rgba(58,123,213,0.5)', 'rgba(201,168,76,0.4)'],
+      borderWidth: 1,
+      barPercentage: 0.3,
+      yAxisID: 'y2'
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#d4cfc6', font: { size: 12 } } },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) {
+            return ' ' + c.dataset.label + '：' + c.raw + ' 万';
+          }
+        }
+      })
+    },
+    scales: {
+      x: { grid: { color: G_GRID }, ticks: { color: '#8a8680' } },
+      y: {
+        grid: { color: G_GRID },
+        ticks: { color: '#8a8680', callback: function(v){ return v + '万/日'; } },
+        title: { display: true, text: '日均', color: GOLD }
+      },
+      y2: {
+        position: 'right',
+        grid: { display: false },
+        ticks: { color: '#8a8680', callback: function(v){ return v + '万'; } },
+        title: { display: true, text: '累计', color: BLUE }
+      }
+    }
+  }
+});
+
+/* ======================================================
+   CHART 4 — DOUGHNUT: 深港主导
+====================================================== */
+new Chart(document.getElementById('chart4').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['深圳往返香港', '广州及其他'],
+    datasets: [{
+      data: [63, 37],
+      backgroundColor: ['rgba(201,168,76,0.85)', 'rgba(58,123,213,0.5)'],
+      borderColor: [GOLD, BLUE],
+      borderWidth: 2,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '58%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#d4cfc6', font: { size: 12 }, padding: 12 } },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) { return ' ' + c.label + '：' + c.raw + '%'; }
+        }
+      })
+    }
+  }
+});
+
+/* ======================================================
+   CHART 6 — HORIZONTAL BAR: 时空压缩
+====================================================== */
+new Chart(document.getElementById('chart6').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['深圳福田 → 香港西九龙', '香港内部跨区通勤（约）', '广州南 → 香港西九龙'],
+    datasets: [{
+      label: '时间（分钟）',
+      data: [14, 30, 47],
+      backgroundColor: ['rgba(201,168,76,0.9)', 'rgba(58,123,213,0.45)', 'rgba(201,168,76,0.55)'],
+      borderColor: [GOLD, BLUE, GOLD],
+      borderWidth: 1,
+      borderRadius: 0
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) { return ' ' + c.raw + ' 分钟'; }
+        }
+      })
+    },
+    scales: {
+      x: { grid: { color: G_GRID }, ticks: { color: '#8a8680', callback: function(v){ return v + '分'; } }, max: 60 },
+      y: { grid: { display: false }, ticks: { color: '#d4cfc6', font: { size: 12 } } }
+    }
+  }
+});
+
+/* ======================================================
+   CHART 5 — BAR: 周末消费驱动
+====================================================== */
+new Chart(document.getElementById('chart5').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['2025暑运整体日均', '工作日基准估算', '周末/节假日日均', '峰值超10万日（59天）'],
+    datasets: [{
+      label: '客流量（万人次/日）',
+      data: [9.7, 8.5, 10.5, 10],
+      backgroundColor: [
+        'rgba(201,168,76,0.6)',
+        'rgba(58,123,213,0.5)',
+        'rgba(201,168,76,0.9)',
+        'rgba(232,201,106,0.65)'
+      ],
+      borderColor: [GOLD, BLUE, GOLD_L, GOLD_L],
+      borderWidth: 1,
+      borderRadius: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) {
+            var notes = [
+              '2025年暑运累计503.9万，同比+15.9%',
+              '参考1月非节假日日均基数',
+              '单日超10万高峰日均集中周末',
+              '全部集中在周末/节假日'
+            ];
+            return [' ' + c.raw + ' 万人次/日', ' ' + notes[c.dataIndex]];
+          }
+        }
+      })
+    },
+    scales: {
+      x: { grid: { color: G_GRID }, ticks: { color: '#8a8680', font: { size: 11 } } },
+      y: { grid: { color: G_GRID }, ticks: { color: '#8a8680', callback: function(v){ return v + '万'; } }, min: 7, max: 12 }
+    }
+  }
+});
+
+/* ======================================================
+   CHART 2 — BAR: 公交化班次密度
+====================================================== */
+new Chart(document.getElementById('chart2').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['2025年春运日均（参考）', '2026年春运日均', '高峰时段每小时'],
+    datasets: [{
+      label: '列数',
+      data: [300, 382, 30],
+      backgroundColor: ['rgba(58,123,213,0.5)', 'rgba(201,168,76,0.85)', 'rgba(232,201,106,0.65)'],
+      borderColor: [BLUE, GOLD, GOLD_L],
+      borderWidth: 1,
+      barPercentage: 0.5
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: Object.assign(ttBase(), {
+        callbacks: {
+          label: function(c) {
+            var notes = ['2025年春运参考值', '2026年春运：日均382列', '高峰每小时30列，平均2分钟一班'];
+            return [' ' + c.raw + ' 列', ' ' + notes[c.dataIndex]];
+          }
+        }
+      })
+    },
+    scales: {
+      x: { grid: { color: G_GRID }, ticks: { color: '#8a8680' } },
+      y: { grid: { color: G_GRID }, ticks: { color: '#8a8680', callback: function(v){ return v + '列'; } } }
+    }
+  }
+});
+
+/* ======================================================
+   CHART 7 — TRAIN ANIMATION
+====================================================== */
+(function() {
+  var canvas = document.getElementById('trainCanvas');
+  function resize() {
+    canvas.width  = canvas.offsetWidth  || canvas.parentElement.offsetWidth;
+    canvas.height = 300;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var ctx = canvas.getContext('2d');
+  var years  = ['2023', '2024', '2025', '2026'];
+  var values = [184, 254, 197, 415];
+
+  var PAD_L = 60, PAD_R = 40, PAD_T = 40, PAD_B = 55;
+  var MAX_V = 460;
+
+  function gW() { return canvas.width  - PAD_L - PAD_R; }
+  function gH() { return canvas.height - PAD_T - PAD_B; }
+  function xOf(i) { return PAD_L + (i / (years.length - 1)) * gW(); }
+  function yOf(v) { return PAD_T + gH() - (v / MAX_V) * gH(); }
+
+  function catmull(p0, p1, p2, p3, t) {
+    var t2 = t * t, t3 = t2 * t;
+    return {
+      x: 0.5 * ((2*p1.x) + (-p0.x+p2.x)*t + (2*p0.x-5*p1.x+4*p2.x-p3.x)*t2 + (-p0.x+3*p1.x-3*p2.x+p3.x)*t3),
+      y: 0.5 * ((2*p1.y) + (-p0.y+p2.y)*t + (2*p0.y-5*p1.y+4*p2.y-p3.y)*t2 + (-p0.y+3*p1.y-3*p2.y+p3.y)*t3)
+    };
+  }
+
+  function buildCurve() {
+    var pts = values.map(function(v, i) { return { x: xOf(i), y: yOf(v) }; });
+    var ext = [pts[0]].concat(pts).concat([pts[pts.length-1]]);
+    var curve = [];
+    for (var i = 1; i < ext.length - 2; i++) {
+      for (var s = 0; s <= 60; s++) {
+        curve.push(catmull(ext[i-1], ext[i], ext[i+1], ext[i+2], s / 60));
+      }
+    }
+    return curve;
+  }
+
+  var curvePoints = buildCurve();
+  var progress = 0;
+  var animating = false;
+
+  function draw() {
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    /* grid */
+    ctx.strokeStyle = 'rgba(201,168,76,0.1)';
+    ctx.lineWidth = 1;
+    [0, 100, 200, 300, 400].forEach(function(v) {
+      var y = PAD_T + gH() - (v / MAX_V) * gH();
+      ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(PAD_L + gW(), y); ctx.stroke();
+      ctx.fillStyle = '#8a8680'; ctx.font = '11px "Noto Sans SC"';
+      ctx.textAlign = 'right';
+      ctx.fillText(v + '列', PAD_L - 8, y + 4);
+    });
+
+    /* x labels */
+    years.forEach(function(yr, i) {
+      ctx.fillStyle = '#8a8680'; ctx.font = '12px "Noto Sans SC"';
+      ctx.textAlign = 'center';
+      ctx.fillText(yr, xOf(i), H - PAD_B + 22);
+    });
+
+    /* full curve (dim) */
+    ctx.beginPath();
+    ctx.moveTo(curvePoints[0].x, curvePoints[0].y);
+    curvePoints.forEach(function(p) { ctx.lineTo(p.x, p.y); });
+    ctx.strokeStyle = 'rgba(201,168,76,0.2)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    /* progress curve */
+    var tIdx = Math.floor(progress * (curvePoints.length - 1));
+    ctx.beginPath();
+    ctx.moveTo(curvePoints[0].x, curvePoints[0].y);
+    for (var i = 1; i <= tIdx; i++) ctx.lineTo(curvePoints[i].x, curvePoints[i].y);
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    /* dots + labels */
+    values.forEach(function(v, i) {
+      var frac = i / (years.length - 1);
+      var lit  = progress >= frac - 0.04;
+      ctx.beginPath();
+      ctx.arc(xOf(i), yOf(v), 6, 0, Math.PI * 2);
+      ctx.fillStyle   = lit ? GOLD : 'rgba(201,168,76,0.15)';
+      ctx.strokeStyle = lit ? '#fff' : 'rgba(255,255,255,0.08)';
+      ctx.lineWidth   = 2;
+      ctx.fill(); ctx.stroke();
+      if (lit) {
+        ctx.fillStyle = '#f5e4a8';
+        ctx.font = 'bold 13px "Noto Sans SC"';
+        ctx.textAlign = 'center';
+        ctx.fillText(v + '列', xOf(i), yOf(v) - 14);
+      }
+    });
+
+    /* train */
+    if (tIdx < curvePoints.length - 1) {
+      var tp = curvePoints[tIdx];
+      var np = curvePoints[Math.min(tIdx + 4, curvePoints.length - 1)];
+      var angle = Math.atan2(np.y - tp.y, np.x - tp.x);
+      ctx.save();
+      ctx.translate(tp.x, tp.y);
+      ctx.rotate(angle);
+      /* body */
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(-16, -7, 32, 14, 3);
+      ctx.fill();
+      /* nose */
+      ctx.fillStyle = GOLD;
+      ctx.beginPath();
+      ctx.moveTo(16, -4); ctx.lineTo(23, 0); ctx.lineTo(16, 4);
+      ctx.closePath(); ctx.fill();
+      /* windows */
+      ctx.fillStyle = 'rgba(5,14,31,0.55)';
+      ctx.fillRect(-10, -4, 6, 8);
+      ctx.fillRect(0,   -4, 6, 8);
+      ctx.restore();
+    }
+  }
+
+  function animate() {
+    progress += 0.0025;
+    if (progress > 1.05) progress = 0;
+    draw();
+    requestAnimationFrame(animate);
+  }
+
+  /* start when visible */
+  var io = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting && !animating) {
+      animating = true;
+      animate();
+      io.disconnect();
+    }
+  }, { threshold: 0.2 });
+  io.observe(canvas);
+})();
+
+/* ======================================================
+   CHART 8 — BUBBLE
+====================================================== */
+(function() {
+  var area = document.getElementById('bubbleArea');
+  var data = [
+    { name: '演唱会\n跨城观演', desc: '高铁+演唱会新模式', size: 130, color: 'rgba(201,168,76,0.72)', tip: '高铁+演唱会模式盛行，内地粉丝周五赴港当晚返粤', left: '50%', top: '50%' },
+    { name: '银发游',   desc: '错峰独自旅行',   size: 105, color: 'rgba(58,123,213,0.62)', tip: '香港银发族北上探索重庆、张家界等目的地', left: '20%', top: '40%' },
+    { name: '研学团',   desc: '青少年研学',     size: 80,  color: 'rgba(201,168,76,0.48)', tip: '两地学生跨境文化交流与研学活动', left: '78%', top: '28%' },
+    { name: '亲子游',   desc: '家庭出行',       size: 84,  color: 'rgba(58,123,213,0.42)', tip: '家庭周末跨境休闲亲子主题游', left: '82%', top: '68%' },
+    { name: '美食打卡', desc: '港式特色餐饮',   size: 66,  color: 'rgba(201,168,76,0.38)', tip: '西九龙站周边餐饮零售面积增逾20%', left: '24%', top: '73%' }
+  ];
+
+  data.forEach(function(b) {
+    var el = document.createElement('div');
+    el.className = 'bubble';
+    el.style.cssText = [
+      'width:'  + b.size + 'px',
+      'height:' + b.size + 'px',
+      'background:' + b.color,
+      'left:' + b.left,
+      'top:'  + b.top,
+      'transform: translate(-50%, -50%)'
+    ].join(';');
+
+    var lines = b.name.split('\n');
+    var fs = b.size > 100 ? 14 : b.size > 80 ? 12 : 11;
+
+    el.innerHTML =
+      '<div class="bubble-tip">' + b.tip + '</div>' +
+      '<div class="bubble-name" style="font-size:' + fs + 'px">' + lines.join('<br>') + '</div>' +
+      '<div class="bubble-desc" style="font-size:' + Math.max(10, fs - 3) + 'px">' + b.desc + '</div>';
+
+    area.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>
